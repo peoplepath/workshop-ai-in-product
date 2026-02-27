@@ -1,0 +1,108 @@
+JMÉNO A PŘÍJMENÍ: Joe Doe
+DATUM NAROZENÍ: 14. března 1991
+LOKALITA: Brno, Česká republika
+E-MAIL: joe.doe@email.com
+TELEFON: +420 777 123 456
+WEB / PORTFOLIO: www.joedoe.dev
+LINKEDIN: linkedin.com/in/joedoe
+
+-------------------------------------------------------------------
+
+PROFESNÍ PROFIL / SHRNUTÍ
+
+Joe Doe je zkušený IT specialista a analyticky orientovaný profesionál se silným technickým základem a širokým spektrem zájmů. Dlouhodobě se věnuje vývoji softwaru, automatizaci procesů a práci s daty. Ve své práci kombinuje systematický přístup, smysl pro detail a schopnost vidět věci v širších souvislostech.
+
+Je samostatný, zodpovědný a zvyklý dotahovat úkoly do konce. Má zkušenosti jak s individuální prací, tak s týmovou spoluprací napříč rolemi. Rád se učí nové technologie, sleduje trendy v oboru a aktivně na sobě pracuje i mimo pracovní dobu.
+
+-------------------------------------------------------------------
+
+PRACOVNÍ ZKUŠENOSTI
+
+Senior Software Developer – TechForge Solutions s.r.o.
+01/2020 – současnost
+
+- Návrh, vývoj a údržba webových a interních aplikací
+- Analýza požadavků klientů a jejich převod do technických řešení
+- Optimalizace výkonu aplikací a databází
+- Spolupráce s analytiky, designéry a projektovými manažery
+- Vedení juniorních kolegů a code review
+
+Software Developer – DataCore Systems a.s.
+06/2016 – 12/2019
+
+- Vývoj backendových služeb a API
+- Práce s relačními databázemi a datovými modely
+- Implementace automatizovaných testů
+- Účast na návrhu architektury nových projektů
+
+Junior Developer – StartApp Studio
+09/2014 – 05/2016
+
+- Podpora vývoje menších aplikací
+- Úpravy existujícího kódu a opravy chyb
+- Získávání praktických zkušeností v reálných projektech
+
+-------------------------------------------------------------------
+
+VZDĚLÁNÍ
+
+Vysoké učení technické v Brně
+Fakulta informačních technologií
+Obor: Informační technologie
+2011 – 2016
+
+- Zaměření na software engineering a databázové systémy
+- Diplomová práce: Návrh a implementace webové aplikace pro správu dat
+
+-------------------------------------------------------------------
+
+ODBORNÉ DOVEDNOSTI
+
+- Programovací jazyky: PHP, Python, JavaScript
+- Databáze: MySQL, PostgreSQL
+- Webové technologie: HTML, CSS, REST API
+- Nástroje: Git, Docker, Linux
+- Základy cloudových služeb a automatizace
+
+-------------------------------------------------------------------
+
+MĚKKÉ DOVEDNOSTI
+
+- Analytické a logické myšlení
+- Schopnost samostatné práce i týmové spolupráce
+- Efektivní komunikace
+- Organizace času a priorit
+- Ochota učit se nové věci
+
+-------------------------------------------------------------------
+
+ZÁJMY A KONÍČKY
+
+Joe Doe se dlouhodobě zajímá o technologie i mimo pracovní prostředí. Ve volném čase se věnuje programování vlastních menších projektů, experimentování s novými nástroji a čtení odborných článků.
+
+Mezi jeho další zájmy patří fotografie, zejména krajinářská a městská, která mu pomáhá rozvíjet cit pro kompozici a detail. Aktivně se věnuje cyklistice a turistice, které považuje za ideální způsob, jak si vyčistit hlavu a udržet fyzickou kondici.
+
+Rád také moderuje menší komunitní akce a kvízy, což mu pomáhá rozvíjet prezentační dovednosti a práci s lidmi.
+
+-------------------------------------------------------------------
+
+OSOBNÍ HODNOTY A PŘÍSTUP
+
+Zakládá si na férovosti, spolehlivosti a otevřené komunikaci. Preferuje prostředí, kde je prostor pro sdílení znalostí, konstruktivní zpětnou vazbu a dlouhodobý rozvoj. Věří, že kvalitní práce vzniká kombinací odbornosti, zodpovědnosti a osobního nasazení.
+
+-------------------------------------------------------------------
+
+PRŮVODNÍ / MOTIVAČNÍ DOPIS
+
+Vážené dámy, vážení pánové,
+
+dovoluji si Vás oslovit s nabídkou své spolupráce. Jsem zkušený software developer s více než osmi lety praxe v oblasti vývoje aplikací a práce s daty. Ve své profesní dráze kladu důraz nejen na technickou správnost řešení, ale i na jejich dlouhodobou udržitelnost a smysluplnost.
+
+Mám zkušenosti s prací na menších i rozsáhlejších projektech, kde jsem se podílel jak na samotném vývoji, tak na analýze požadavků a návrhu řešení. Díky svým koníčkům a zájmům jsem zvyklý pracovat systematicky, přemýšlet v souvislostech a dotahovat věci do konce.
+
+Rád bych své znalosti a energii využil v prostředí, které podporuje růst, inovace a otevřenou spolupráci. Věřím, že mohu být přínosem a zároveň se dále profesně i osobně rozvíjet.
+
+Děkuji za Váš čas a budu rád za možnost další komunikace.
+
+S pozdravem
+Joe Doe

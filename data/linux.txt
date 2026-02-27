@@ -1,0 +1,30 @@
+NÁZEV KROUŽKU:
+Linux klub – praktický svět otevřených systémů
+
+POPIS KROUŽKU:
+Linux klub je vzdělávací kroužek zaměřený výhradně na operační systém Linux a jeho praktické využití. Je určen pro zájemce, kteří chtějí pochopit, jak Linux funguje „pod kapotou“, naučit se s ním efektivně pracovat a získat reálné dovednosti využitelné ve studiu, práci i vlastních projektech.
+
+Kroužek je koncipován převážně prakticky. Účastníci se naučí pracovat s příkazovou řádkou, správou souborů a procesů, instalací a konfigurací systému, základní administrací a řešením běžných problémů. Důraz je kladen na porozumění principům, nikoliv pouze na mechanické opakování příkazů.
+
+OBSAH KROUŽKU:
+- Základní principy Linuxu a open-source filozofie
+- Práce v terminálu (bash, základní příkazy, skriptování)
+- Struktura souborového systému Linuxu
+- Správa uživatelů, skupin a oprávnění
+- Instalace softwaru a práce s balíčkovacími systémy
+- Správa procesů a systémových služeb
+- Základy sítí v Linuxu
+- Základy bezpečnosti a práce s logy
+- Úvod do automatizace a jednoduchých skriptů
+
+PRO KOHO JE KROUŽEK URČEN:
+Kroužek je vhodný pro začátečníky i mírně pokročilé uživatele, kteří mají zájem o Linux, IT technologie, správu systémů nebo programování. Nevyžaduje předchozí hluboké znalosti, důležitá je chuť učit se a zkoušet nové věci.
+
+FORMA VÝUKY:
+- Praktická cvičení na vlastních nebo zapůjčených počítačích
+- Ukázky reálných scénářů a problémů z praxe
+- Prostor pro dotazy, diskusi a samostatné experimentování
+- Postupné navazování témat od základů po pokročilejší oblasti
+
+CÍL KROUŽKU:
+Cílem Linux klubu je naučit účastníky samostatně a sebevědomě používat Linux, rozumět jeho principům a získat pevný základ pro další studium v oblasti IT, administrace serverů, DevOps nebo vývoje softwaru.

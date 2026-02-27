@@ -1,0 +1,109 @@
+3) SOLID – pět principů návrhu
+
+SOLID je akronym pro:
+S — Single Responsibility Principle
+O — Open/Closed Principle
+L — Liskov Substitution Principle
+I — Interface Segregation Principle
+D — Dependency Inversion Principle
+
+Tyto principy nejsou „pravidla navždy“, ale vodítka. Pomáhají zejména tam, kde systém roste a mění se.
+
+3.1 S — Single Responsibility Principle (SRP)
+Definice: Třída (nebo modul) by měla mít jediný důvod ke změně, tedy jednu odpovědnost.
+Smysl:
+- Menší třídy se snáz chápou, testují a mění.
+- Omezuje domino efekt při změnách.
+
+Praktické indikátory porušení:
+- Třída má více nesouvisejících metod (např. business logika + generování PDF + DB).
+- Změny v UI formátu nutí měnit doménový objekt.
+- Třída má příliš mnoho závislostí.
+
+Jak SRP aplikovat:
+- Odděl doménovou logiku od infrastruktury (DB, HTTP, soubory).
+- Rozděl „service“ na menší služby: např. OrderPricing, OrderRepository, OrderEmailNotifier.
+- Používej vrstvy: doména / aplikační služby / infrastruktura.
+
+Pozor: SRP neznamená „jedna metoda“. Znamená „jedna koherentní odpovědnost“.
+
+3.2 O — Open/Closed Principle (OCP)
+Definice: Software entity by měly být otevřené pro rozšíření, ale uzavřené pro modifikaci.
+Smysl:
+- Chceš přidat nové chování bez toho, aby ses dotýkal existujícího, otestovaného kódu (minimalizace regresí).
+
+Jak toho dosáhnout:
+- Programuj proti rozhraním.
+- Používej polymorfismus a strategii (Strategy pattern).
+- Používej kompozici: injektuj implementace.
+
+Příklad situace:
+- Máš výpočet slev. Místo if/else podle typu zákazníka použiješ DiscountPolicy interface a více implementací (VipDiscountPolicy, SeasonalPolicy).
+- Přidání nové slevy = nová třída, ne úprava existujícího if/else bloku.
+
+Riziko:
+- Přehnané OCP vede k příliš mnoha abstrakcím. Abstrahuj až tam, kde se změny skutečně dějí.
+
+3.3 L — Liskov Substitution Principle (LSP)
+Definice: Objekt odvozené třídy musí být možné použít všude tam, kde se očekává objekt rodičovské třídy, aniž by to rozbilo správnost programu.
+Smysl:
+- Dědičnost má být „is-a“ vztah s kompatibilním chováním.
+- Porušení LSP často vede k překvapením a chybám.
+
+Typické porušení:
+- Odvozená třída mění smlouvu metody (např. vyhazuje jiné výjimky, vrací jiné hodnoty, vyžaduje přísnější podmínky).
+- Klasický příklad: Square je problematický subclass Rectangle, protože mění očekávání o nezávislé šířce a výšce.
+- Metody v potomkovi dělají „méně“ než rodič (např. některé metody nejsou podporované, vyhazují NotSupportedException).
+
+Jak řešit:
+- Preferuj kompozici před dědičností, pokud vztah není čisté „is-a“.
+- Definuj jasné kontrakty v rozhraní.
+- Testuj substituovatelnost: pokud klient pracuje s abstrakcí, nesmí tušit konkrétní typ.
+
+3.4 I — Interface Segregation Principle (ISP)
+Definice: Klienti by neměli být nuceni záviset na metodách, které nepoužívají. Rozhraní mají být malá a specifická.
+Smysl:
+- Velká „tlustá“ rozhraní vedou k implementacím, které musí obsahovat nepotřebné metody.
+- Zvyšuje to coupling a komplikuje testování.
+
+Praktické aplikace:
+- Místo jednoho rozhraní Repository s 20 metodami udělej menší: ReadRepository, WriteRepository.
+- Místo jednoho rozhraní pro různé typy notifikací rozděl na EmailNotifier a SmsNotifier.
+- V UI: rozhraní pro komponenty podle potřeb (např. Renderable, Clickable).
+
+Výhody:
+- Lepší čitelnost a snadnější implementace.
+- Menší dopad změn: změna v jednom rozhraní nevyžaduje úpravy všude.
+
+3.5 D — Dependency Inversion Principle (DIP)
+Definice: Vyšší moduly nemají záviset na nižších modulech; oba mají záviset na abstrakcích. Abstrakce nemají záviset na detailech; detaily mají záviset na abstrakcích.
+Smysl:
+- Doménová logika (to nejcennější) nemá být svázaná s DB, frameworkem nebo konkrétní implementací.
+- Umožňuje testování, výměnu implementací a modulární architekturu.
+
+Jak to dělat:
+- Definuj rozhraní (např. UserRepository, PaymentGateway) v „vyšší“ vrstvě (doména/aplikační vrstva).
+- Konkrétní implementace (MysqlUserRepository, StripePaymentGateway) patří do infrastruktury.
+- Používej Dependency Injection (konstruktorová injekce je obvykle nejčistší).
+
+Důsledek:
+- V testech můžeš použít in-memory implementace nebo mocky.
+- V produkci použiješ reálné adaptéry.
+
+4) Vztah SOLID a OOP v praxi
+
+4.1 OOP bez SOLID
+Můžeš psát OOP (třídy, objekty), ale bez SOLID často skončíš u:
+- přerostlých tříd (porušení SRP),
+- if/else monstera (porušení OCP),
+- dědičnostních pastí (porušení LSP),
+- obřích rozhraní (porušení ISP),
+- tvrdých vazeb na infrastrukturu (porušení DIP).
+
+4.2 SOLID bez „přehánění“
+SOLID není o tom mít 200 tříd pro jednoduchý problém. Je to o:
+- správném oddělení zodpovědností,
+- rozumné míře abstrakce,
+- přípravě na změny tam, kde jsou pravděpodobné,
+- minimalizaci dopadu změn.
+

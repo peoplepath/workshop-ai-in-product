@@ -1,0 +1,95 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DOCROOT: /var/www/html
+    container_name: workshop-ai-web
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+      - ./_secret:/var/www/_secret
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  composer:
+    image: composer:2.9
+    container_name: workshop-ai-composer
+    working_dir: /app
+    volumes:
+      - ./:/app
+    entrypoint: ["composer"]
+
+  composer-pull:
+    image: composer:2.9
+    working_dir: /app
+    volumes:
+      - ./:/app
+    entrypoint: ["composer"]
+    command:
+      - install
+    restart: "no"
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: workshop-ai-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 8g
+    healthcheck:
+      test: ["CMD", "sh", "-c", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - ollama:/root/.ollama
+    entrypoint: ["/bin/sh"]
+    command:
+      - -c
+      - >
+        echo "Starting pulls...";
+        ollama --version;
+        ollama pull qwen2.5:3b;
+        ollama pull qwen2.5:3b-instruct;
+        ollama pull llama3.1:8b;
+        ollama pull llama3.2:3b;
+        echo "Models pulled."
+    restart: "no"
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: workshop-ai-openwebui
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    ports:
+      - "3000:8080"
+    volumes:
+      - openwebui:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  ollama:
+  openwebui:

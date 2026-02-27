@@ -1,0 +1,6 @@
+{
+  "key": "KEY_CODE",
+  "secret": "SECRETE_CODE",
+  "azureKey": "SECRETE_CODE_KEY",
+  "knowledgeBaseId": "KB_ID"
+}

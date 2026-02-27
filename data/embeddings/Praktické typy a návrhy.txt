@@ -1,0 +1,47 @@
+5) Praktické návrhové techniky a doporučení
+
+5.1 Preferuj kompozici
+Místo dědičnosti často použij složení:
+- místo „extends“ raději injektuj spolupracovníky.
+- získáš flexibilitu bez křehkých hierarchií.
+
+5.2 Programuj proti rozhraním
+- U veřejných závislostí preferuj interface.
+- U interní logiky nepřidávej rozhraní jen proto, že „se to má“. Rozhraní přidávej, když:
+  - je více implementací,
+  - chceš mockovat v testech,
+  - očekáváš změny.
+
+5.3 Minimalizuj vedlejší efekty a udržuj čisté hranice
+- Doménová logika by měla být co nejčistší (bez IO).
+- IO (DB, HTTP, filesystem) dej na okraj aplikace (infrastruktura).
+
+5.4 Testovatelnost jako kontrola návrhu
+- Pokud je těžké něco otestovat, často je to signál špatného návrhu (příliš mnoho odpovědností nebo tvrdé vazby).
+
+5.5 Rozpoznání „špatných pachů“ (code smells)
+- Třída má 10+ závislostí.
+- Metody mají desítky řádků a více úrovní vnoření.
+- Kód je plný „switch“ a „if“ podle typů.
+- Změna v jednom místě vyvolá editování mnoha souborů.
+
+6) OOP + SOLID v typické vrstvené architektuře
+
+- Doména: entity, value objekty, doménové služby (čistá logika)
+- Aplikační vrstva: use-cases (orchestrace), transakce, validace workflow
+- Infrastruktura: databáze, HTTP klienti, message broker, souborový systém
+- Rozhraní (UI/API): controllery, CLI, prezentace
+
+Tento přístup přirozeně podporuje SRP a DIP: doména neví nic o DB, DB implementuje rozhraní definovaná výše.
+
+7) Závěrečné shrnutí
+- OOP je způsob, jak modelovat systém pomocí objektů se stavem a chováním.
+- Klíčové pilíře: zapouzdření, abstrakce, dědičnost, polymorfismus; v praxi často kompozice.
+- SOLID je pět principů, které pomáhají psát udržitelný OOP kód:
+  - SRP: jedna odpovědnost
+  - OCP: rozšiřuj bez úprav
+  - LSP: substituovatelnost
+  - ISP: malá, specifická rozhraní
+  - DIP: závislosti na abstrakcích
+
+Dodržování těchto principů vede k lepší čitelnosti, testovatelnosti a snadnějším změnám. Největší přínos se projeví ve chvíli, kdy systém roste, přibývají funkce a tým potřebuje dělat změny bez laviny regresí.

@@ -1,0 +1,44 @@
+Objektově orientované programování (OOP) je programovací paradigma, které organizuje software kolem „objektů“ – entit, které kombinují data (stav) a chování (metody). Cílem OOP je zjednodušit modelování složitých systémů, podpořit znovupoužitelnost kódu a zlepšit udržovatelnost díky jasnému oddělení odpovědností. SOLID je soubor pěti principů návrhu, které doplňují OOP a pomáhají psát kód, který je flexibilní, testovatelný a odolný vůči změnám.
+
+1) Základní pojmy OOP
+
+1.1 Třída a objekt
+- Třída (class) je „šablona“ definující, jaká data a metody budou mít její instance.
+- Objekt (instance) je konkrétní vytvoření třídy v paměti, se svým vlastním stavem.
+Příklad v reálném světě: třída „Auto“ definuje vlastnosti (barva, VIN, rychlost) a metody (nastartuj, zrychli). Objekt je konkrétní auto, které skutečně existuje.
+
+1.2 Stav a chování
+- Stav objektu je reprezentován jeho atributy/fieldy (např. aktuální rychlost).
+- Chování je reprezentováno metodami (např. zrychli()).
+Důležitý princip: objekt by měl chránit svůj stav a měnit ho kontrolovaně přes metody.
+
+1.3 Zapouzdření (Encapsulation)
+Zapouzdření znamená skrýt vnitřní detaily objektu a zpřístupnit pouze definované rozhraní (API).
+- Zabraňuje nechtěnému „rozbití“ objektu přímou manipulací se stavem.
+- Umožňuje měnit interní implementaci bez dopadu na volající kód.
+Prakticky: používání private/protected členů a veřejných metod, případně getterů/setterů (ne vždy, viz níže).
+
+Poznámka: Nadměrné používání getterů a setterů může vést k „anemickému modelu“, kdy objekty jen drží data a logika je jinde. V dobrém OOP mají objekty bohaté chování, ne pouze datové struktury.
+
+1.4 Abstrakce (Abstraction)
+Abstrakce je zjednodušení reality na podstatné prvky.
+- V OOP abstrahuješ složitý systém na objekty s jasnými rolemi.
+- Abstrakce se projevuje také v návrhu rozhraní: uživatel třídy nepotřebuje znát detaily, stačí mu kontrakt.
+Příklad: „Platební služba“ může mít metodu charge(amount), aniž by volající řešil, zda to jde přes Stripe nebo jiný provider.
+
+1.5 Dědičnost (Inheritance)
+Dědičnost umožňuje vytvořit třídu, která přebírá vlastnosti a metody jiné třídy (base/parent) a může je rozšířit nebo upravit.
+- Výhoda: sdílení společné logiky.
+- Riziko: příliš hluboké hierarchie, křehkost návrhu a silná vazba na parent třídu.
+V moderním návrhu se často preferuje kompozice před dědičností („composition over inheritance“).
+
+1.6 Polymorfismus (Polymorphism)
+Polymorfismus znamená, že různé typy objektů mohou být používány skrze stejné rozhraní.
+- Volající pracuje s abstrakcí (interface/parent class), konkrétní implementace se může lišit.
+- Umožňuje snadné rozšiřování systému.
+Příklad: LoggerInterface má metodu log(). Implementace může být FileLogger, DbLogger, ConsoleLogger. Kód, který loguje, nemusí měnit nic.
+
+1.7 Kompozice (Composition) a agregace
+Kompozice je vztah „má“ (has-a), kdy objekt obsahuje jiné objekty a deleguje na ně část práce.
+- Kompozice podporuje flexibilitu: místo dědění skládáš chování z menších komponent.
+Příklad: OrderService používá PaymentGateway a EmailSender; můžeš je vyměnit bez změny služby.

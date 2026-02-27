@@ -1,0 +1,31 @@
+{
+    "name": "pph-workshop/ai-workshop",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "PphWorkshop01\\": "src/Example01/",
+            "PphWorkshop02\\": "src/Example02/",
+            "PphWorkshop03\\": "src/Example03/",
+            "PphWorkshop04\\": "src/Example04/",
+            "PphWorkshop06\\": "src/Example06/"
+        },
+        "files": ["src/DebugHelper.php"]
+    },
+    "authors": [
+        {
+            "name": "Jiri Stepina",
+            "email": "jiri.stepina@peoplepath.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": "^8.4",
+        "aws/aws-sdk-php": "^3.367",
+        "php-di/php-di": "^7.1",
+        "guzzlehttp/guzzle": "^7.10"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    }
+}

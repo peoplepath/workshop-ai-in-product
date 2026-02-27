@@ -1,0 +1,15 @@
+2) Proč OOP: výhody a časté chyby
+
+2.1 Výhody OOP
+- Modelování domény: doménové objekty mohou odpovídat pojmům z reality.
+- Udržovatelnost: zapouzdření a jasné rozhraní snižuje dopad změn.
+- Znovupoužitelnost: polymorfismus a kompozice podporují použití komponent ve více kontextech.
+- Testovatelnost: díky rozhraním a injekci závislostí lze snadno mockovat.
+
+2.2 Časté chyby v OOP
+- Anemický doménový model: třídy jen drží data, logika je v procedurálních službách.
+- God Object: jedna třída dělá příliš mnoho.
+- Přehnaná dědičnost: komplikované hierarchie a těžko předvídatelné chování.
+- „Třída pro všechno“: zbytečná abstrakce bez přínosu (overengineering).
+- Těsné provázání: přímé závislosti na konkrétních třídách místo rozhraní.
+
